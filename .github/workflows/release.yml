@@ -1,0 +1,44 @@
+name: Build & Release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+      - name: Tools
+        run: sudo apt-get update && sudo apt-get install -y nsis zip
+      - name: Build exe
+        run: |
+          mkdir -p build
+          GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui" -o build/IBRA-NET.exe .
+          cp icon.ico build/
+      - name: Build installer
+        run: makensis -V2 installer.nsi
+      - name: Zip
+        run: |
+          VER=$(grep -oP 'define VER "\K[^"]+' installer.nsi)
+          D="IBRA NET $VER"
+          mkdir -p "$D"
+          cp "build/IBRA-NET-Setup-$VER.exe" "$D/"
+          cp package/*.txt "$D/"
+          zip -qr "IBRA-NET-$VER.zip" "$D"
+          echo "VER=$VER" >> $GITHUB_ENV
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VER }}
+          name: IBRA NET ${{ env.VER }}
+          body: |
+            IBRA NET ${{ env.VER }} — اجمع كل خطوط الإنترنت (واي فاي + موبايل + كيبل) بحاسبة وحدة.
+            برمجة وتطوير ابراهيم الخزرجي — https://ibraprogram.netlify.app/
+          files: |
+            IBRA-NET-${{ env.VER }}.zip
+            build/IBRA-NET-Setup-${{ env.VER }}.exe
