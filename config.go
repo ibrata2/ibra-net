@@ -10,7 +10,7 @@ import (
 
 const (
 	appName   = "IBRA NET"
-	appVer    = "1.0.0"
+	appVer    = "1.0.1"
 	proxyAddr = "127.0.0.1:8899"
 	uiAddr    = "127.0.0.1:8898"
 )

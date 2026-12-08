@@ -1,7 +1,7 @@
 Unicode true
 !include "MUI2.nsh"
 !define APP "IBRA NET"
-!define VER "1.0.0"
+!define VER "1.0.1"
 Name "${APP}"
 OutFile "build\IBRA-NET-Setup-${VER}.exe"
 InstallDir "$LOCALAPPDATA\Programs\IBRA NET"
@@ -20,11 +20,11 @@ SetCompressor /SOLID lzma
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "Arabic"
 !insertmacro MUI_LANGUAGE "English"
-VIProductVersion "1.0.0.0"
+VIProductVersion "1.0.1.0"
 VIAddVersionKey /LANG=${LANG_ENGLISH} "ProductName" "IBRA NET"
 VIAddVersionKey /LANG=${LANG_ENGLISH} "CompanyName" "IBRAPROGRAM"
 VIAddVersionKey /LANG=${LANG_ENGLISH} "FileDescription" "IBRA NET Setup"
-VIAddVersionKey /LANG=${LANG_ENGLISH} "FileVersion" "1.0.0"
+VIAddVersionKey /LANG=${LANG_ENGLISH} "FileVersion" "1.0.1"
 VIAddVersionKey /LANG=${LANG_ENGLISH} "LegalCopyright" "Ibrahim Al-Khazraji"
 
 Section "IBRA NET (ضروري)" SecMain
